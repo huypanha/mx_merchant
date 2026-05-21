@@ -1,4 +1,4 @@
-## 0.0.1-beta.8
+## 0.0.1-beta.9
 
 ### ✨ New Features
 * **Card Service**: Added `MxCardService` and `MxCardServiceImpl` to generate card/account tokens (`checkout/v3/customercardaccount`) using the new request model `MxGenerateCardTokenRequestModel`.

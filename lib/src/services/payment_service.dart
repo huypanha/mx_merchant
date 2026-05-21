@@ -1,4 +1,5 @@
 import 'package:mx_merchant/src/models/payment/get_payment_request_model.dart';
+import 'package:mx_merchant/src/models/payment/partial_refund_request_model.dart';
 import 'package:mx_merchant/src/models/payment/payment_response_model.dart';
 
 import '../models/payment/get_a_payment_response_model.dart';
@@ -36,6 +37,11 @@ abstract class MxPaymentService {
   /// * [contact]: For email provide email address and for text provide phone number
   /// * [force]: Force a refund if transaction has already settled
   Future<bool> sendAPaymentReceipt({required String paymentId, required String contact, bool? ignoreBcc}) async {
+    throw UnimplementedError();
+  }
+
+  /// Refund a specific amount
+  Future<MxPaymentResponseModel> partialRefund(MxPartialRefundRequestModel request) async {
     throw UnimplementedError();
   }
 }

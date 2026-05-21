@@ -109,14 +109,22 @@ class _MXMerchantHomePageState extends State<MXMerchantHomePage> with TickerProv
       // Make Payment
       final paymentResult = await merchant.payment.makePayment(
         MxPaymentRequestModel(
-          amount: 13.00,
+          amount: 14.00,
           tenderType: .card,
           paymentType: .sale,
-          cardAccount: MxCardModel(number: '4242424242424242', expiryMonth: '12', expiryYear: (DateTime.now().year + 1).toString(), cvv: '123'),
+          cardAccount: MxCardModel(
+            number: '4242424242424242',
+            expiryMonth: '12',
+            expiryYear: (DateTime.now().year + 1).toString(),
+            cvv: '123',
+            avsStreet: '123 Main St',
+            avsZip: '12345',
+          ),
           customerName: 'Test Customer',
           customerCode: 'TEST001',
-          replayId: 13,
+          replayId: 14,
           source: .api,
+          tip: 4,
         ),
       );
       results['payment'] = paymentResult.toJson();
@@ -133,7 +141,7 @@ class _MXMerchantHomePageState extends State<MXMerchantHomePage> with TickerProv
       log("getAPayment = ${results['getAPayment']}");
 
       // Void Payment
-      final voidResult = await merchant.payment.voidAPayment(paymentResult.id.toString(), force: true);
+      final voidResult = await merchant.payment.voidAPayment(paymentResult.id.toString());
       results['voidPayment'] = voidResult;
       log("voidPayment = ${results['voidPayment']}");
 
@@ -165,7 +173,7 @@ class _MXMerchantHomePageState extends State<MXMerchantHomePage> with TickerProv
         MxTerminalRequestModel(
           providerKey: 'anywherecommerce',
           enabled: true,
-          name: 'Test Terminal',
+          name: 'Test Terminal 1',
           description: 'Test terminal for demonstration',
           defaultModel: 'Sherpa',
           tip: MxTerminalTipModel(options: [MxTerminalTipOptionModel(rate: MxTerminalTipRateModel())]),

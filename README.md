@@ -7,6 +7,7 @@ A comprehensive Flutter/Dart client package for integrating with the MX Merchant
 ## Features
 
 - 💳 **Payment Processing**: Process credit card, ACH, and check payments
+- 🔒 **Card Tokenization**: Generate and vault card tokens for secure customer accounts
 - 🖥️ **Terminal Management**: Create, list, and manage payment terminal devices
 - 🔄 **Terminal Transactions**: Create, update, retrieve, and delete terminal transactions
 - 👥 **Customer Custom Fields**: Create, retrieve, and manage custom fields for customers
@@ -106,7 +107,18 @@ final payment = await merchant.payment.getAPayment(
 // Void a payment
 final voidResult = await merchant.payment.voidAPayment(
   paymentResult.id.toString(),
-  force: true, // Force refund if already settled
+);
+```
+
+### Partial Refund
+
+```dart
+// Refund a specific amount (amount must be negative)
+final refundResult = await merchant.payment.partialRefund(
+  MxPartialRefundRequestModel(
+    amount: -10.00,
+    paymentToken: paymentResult.paymentToken!,
+  ),
 );
 ```
 
@@ -258,6 +270,29 @@ final deleted = await merchant.customer.customField.delete(customField.id);
 print('Custom field deleted: $deleted');
 ```
 
+### Card Tokenization
+
+```dart
+// Generate a card token for vaulting card details
+final cardTokenResult = await merchant.card.generateCardToken(
+  MxGenerateCardTokenRequestModel(
+    customerId: customer.id,
+    alias: 'Card Alias',
+    name: 'Huy Panha',
+    number: '4242424242424242',
+    expiryMonth: '12',
+    expiryYear: '2027',
+    avsZip: '12345',
+    avsStreet: '123 Main St',
+    cvv: '123',
+    isDefault: true,
+  ),
+);
+
+print('Card Token: ${cardTokenResult.token}');
+print('Card Last 4: ${cardTokenResult.last4}');
+```
+
 ### Terminal Management
 
 ```dart
@@ -345,6 +380,11 @@ print('Transaction deleted: $deleted');
 - `getAPayment()` - Retrieve a specific payment by ID
 - `voidAPayment()` - Void or refund a payment
 - `sendAPaymentReceipt()` - Send payment receipt via email or SMS
+- `partialRefund()` - Refund a specific amount on a transaction
+
+### Card Service Methods
+
+- `generateCardToken()` - Generate a card token for a customer to vault card details
 
 ### Customer Service Methods
 

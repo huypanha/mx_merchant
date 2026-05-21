@@ -1,7 +1,6 @@
-import 'dart:developer';
-
 import 'package:mx_merchant/src/models/payment/get_payment_request_model.dart';
 import 'package:mx_merchant/src/models/payment/get_payment_response_model.dart';
+import 'package:mx_merchant/src/models/payment/partial_refund_request_model.dart';
 import 'package:mx_merchant/src/services/api_service.dart';
 import 'package:mx_merchant/src/services/payment_service.dart';
 import 'package:mx_merchant/src/utils/throw_error.dart';
@@ -26,7 +25,6 @@ class MxPaymentServiceImpl implements MxPaymentService {
     if (response.statusCode == 201) {
       return MxPaymentResponseModel.fromJson(Map<String, dynamic>.from(response.data));
     } else {
-      log('Error: ${response.data}');
       throw errorParser(response);
     }
   }
@@ -71,6 +69,18 @@ class MxPaymentServiceImpl implements MxPaymentService {
     );
     if (response.statusCode == 202) {
       return true;
+    } else {
+      throw errorParser(response);
+    }
+  }
+
+  @override
+  Future<MxPaymentResponseModel> partialRefund(MxPartialRefundRequestModel request) async {
+    final data = request.toJson();
+    data['merchantId'] = _apiService.merchantId;
+    final response = await _apiService.post(_route, data: data, query: {"echo": true});
+    if (response.statusCode == 201) {
+      return MxPaymentResponseModel.fromJson(Map<String, dynamic>.from(response.data));
     } else {
       throw errorParser(response);
     }

@@ -47,7 +47,11 @@ class MxCardModel {
   /// KSN for encrypted track 2 data.
   final String? track2Ksn;
 
+  /// Name on card
+  final String? name;
+
   const MxCardModel({
+    this.name,
     this.number,
     this.expiryMonth,
     this.expiryYear,
@@ -66,6 +70,7 @@ class MxCardModel {
   });
 
   Map<String, dynamic> toJson() => {
+    'name': name,
     'number': number,
     'expiryMonth': expiryMonth,
     'expiryYear': expiryYear,
@@ -85,6 +90,7 @@ class MxCardModel {
 
   factory MxCardModel.fromJson(Map<String, dynamic> json) {
     return MxCardModel(
+      name: json['name'],
       number: json['number'],
       expiryMonth: json['expiryMonth'],
       expiryYear: json['expiryYear'],

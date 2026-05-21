@@ -23,6 +23,8 @@ class MxPosDataModel {
   /// For Terminals, send the maximum amount of digits the terminal supports.
   final String? pinCaptureCapability;
 
+  final MxPosDataTransactionStatus? transactionStatus;
+
   const MxPosDataModel({
     this.cardholderPresence,
     this.deviceAttendance,
@@ -31,6 +33,7 @@ class MxPosDataModel {
     this.panCaptureMethod,
     this.partialApprovalSupport,
     this.pinCaptureCapability,
+    this.transactionStatus,
   });
 
   Map<String, dynamic> toJson() => {
@@ -41,6 +44,7 @@ class MxPosDataModel {
     'panCaptureMethod': panCaptureMethod?.name,
     'partialApprovalSupport': partialApprovalSupport?.name,
     'pinCaptureCapability': pinCaptureCapability,
+    'transactionStatus': transactionStatus?.name,
   }..removeWhere((_, value) => value == null);
 
   factory MxPosDataModel.fromJson(Map<String, dynamic> json) {
@@ -62,6 +66,9 @@ class MxPosDataModel {
           ? MxPartialApprovalSupportEnum.values.firstWhereOrNull((e) => e.name == json['partialApprovalSupport'])
           : null,
       pinCaptureCapability: json['pinCaptureCapability'],
+      transactionStatus: json['transactionStatus'] != null
+          ? MxPosDataTransactionStatus.values.firstWhereOrNull((e) => e.name == json['transactionStatus'])
+          : null,
     );
   }
 }

@@ -4,15 +4,18 @@ import 'package:mx_merchant/mx_merchant.dart';
 class MxPaymentResponseModel {
   final String? created;
   final String? paymentToken;
+  final int originalId;
   final int id;
   final String? creatorName;
+  final bool isDuplicate;
   final int merchantId;
+  final String? device;
   final String? batch;
   final int batchId;
   final MxPaymentTenderTypeEnum? tenderType;
-  final String? currency;
   final String? amount;
   final MxCardResponseModel? cardAccount;
+  final String? networkName;
   final MxPosDataModel? posData;
   final bool authOnly;
   final String? authCode;
@@ -22,23 +25,30 @@ class MxPaymentResponseModel {
   final bool requireSignature;
   final MxCustomerResponseModel? customer;
   final String? settledAmount;
+  final String? currency;
   final String? settledCurrency;
+  final bool cardPresent;
   final String? authMessage;
+  final String? originalAmount;
   final String? availableAuthAmount;
   final String? reference;
+  final String? cashbackAmount;
+  final MxPaymentTransactionTypeEnum? type;
+  final int reviewIndicator;
+  final MxPaymentSourceEnum? source;
+  final bool shouldGetCreditCardLevel;
+  final int responseCode;
+  final String issuerResponseCode;
+  final String balance;
   final String? tax;
   final String? invoice;
   final String? clientReference;
   final String? replayId;
-  final MxPaymentTransactionTypeEnum? type;
-  final int reviewIndicator;
-  final MxPaymentSourceEnum? source;
-  final bool isDuplicate;
-  final String? device;
 
   const MxPaymentResponseModel({
     this.created,
     this.paymentToken,
+    this.originalId = 0,
     this.id = 0,
     this.creatorName,
     this.merchantId = 0,
@@ -48,6 +58,7 @@ class MxPaymentResponseModel {
     this.currency,
     this.amount,
     this.cardAccount,
+    this.networkName,
     this.posData,
     this.authOnly = true,
     this.authCode,
@@ -58,9 +69,12 @@ class MxPaymentResponseModel {
     this.customer,
     this.settledAmount,
     this.settledCurrency,
+    this.cardPresent = true,
     this.authMessage,
+    this.originalAmount,
     this.availableAuthAmount,
     this.reference,
+    this.cashbackAmount,
     this.tax,
     this.invoice,
     this.clientReference,
@@ -70,12 +84,17 @@ class MxPaymentResponseModel {
     this.source,
     this.isDuplicate = false,
     this.device,
+    this.shouldGetCreditCardLevel = false,
+    this.responseCode = 0,
+    this.issuerResponseCode = "00",
+    this.balance = "0",
   });
 
   factory MxPaymentResponseModel.fromJson(Map<String, dynamic> json) {
     return MxPaymentResponseModel(
       created: json['created'].toString(),
       paymentToken: json['paymentToken'],
+      originalId: int.tryParse(json['originalId'].toString()) ?? 0,
       id: int.tryParse(json['id'].toString()) ?? 0,
       creatorName: json['creatorName'],
       merchantId: int.tryParse(json['merchantId'].toString()) ?? 0,
@@ -85,6 +104,7 @@ class MxPaymentResponseModel {
       currency: json['currency'],
       amount: json['amount'].toString(),
       cardAccount: json['cardAccount'] == null ? null : MxCardResponseModel.fromJson(json['cardAccount']),
+      networkName: json['networkName'],
       posData: json['posData'] != null ? MxPosDataModel.fromJson(json['posData']) : null,
       authOnly: bool.tryParse(json['authOnly'].toString()) ?? true,
       authCode: json['authCode'],
@@ -95,9 +115,12 @@ class MxPaymentResponseModel {
       customer: json['customer'] == null ? null : MxCustomerResponseModel.fromJson(json['customer'] as Map<String, dynamic>),
       settledAmount: json['settledAmount'].toString(),
       settledCurrency: json['settledCurrency'],
+      cardPresent: bool.tryParse(json['cardPresent'].toString()) ?? true,
       authMessage: json['authMessage'],
+      originalAmount: (json['originalAmount'] ?? '').toString(),
       availableAuthAmount: (json['availableAuthAmount'] ?? '').toString(),
       reference: json['reference'].toString(),
+      cashbackAmount: (json['cashbackAmount'] ?? '').toString(),
       tax: json['tax'],
       invoice: json['invoice'],
       clientReference: json['clientReference'],
@@ -107,12 +130,17 @@ class MxPaymentResponseModel {
       source: json['source'] != null ? MxPaymentSourceEnum.values.firstWhereOrNull((e) => e.name == json['source']) : null,
       isDuplicate: bool.tryParse(json['isDuplicate'].toString()) ?? false,
       device: json['device'],
+      shouldGetCreditCardLevel: bool.tryParse(json['shouldGetCreditCardLevel'].toString()) ?? false,
+      responseCode: int.tryParse(json['responseCode'].toString()) ?? 0,
+      issuerResponseCode: json['IssuerResponseCode'] ?? "00",
+      balance: json['balance'] ?? '0',
     );
   }
 
   Map<String, dynamic> toJson() => {
     'created': created,
     'paymentToken': paymentToken,
+    'originalId': originalId,
     'id': id,
     'creatorName': creatorName,
     'merchantId': merchantId,
@@ -122,6 +150,7 @@ class MxPaymentResponseModel {
     'currency': currency,
     'amount': amount,
     'cardAccount': cardAccount?.toJson(),
+    'networkName': networkName,
     'posData': posData?.toJson(),
     'authOnly': authOnly,
     'authCode': authCode,
@@ -132,9 +161,12 @@ class MxPaymentResponseModel {
     'customer': customer?.toJson(),
     'settledAmount': settledAmount,
     'settledCurrency': settledCurrency,
+    'cardPresent': cardPresent,
     'authMessage': authMessage,
+    'originalAmount': originalAmount,
     'availableAuthAmount': availableAuthAmount,
     'reference': reference,
+    'cashbackAmount': cashbackAmount,
     'tax': tax,
     'invoice': invoice,
     'clientReference': clientReference,
@@ -144,5 +176,9 @@ class MxPaymentResponseModel {
     'source': source?.name,
     'isDuplicate': isDuplicate,
     'device': device,
+    'shouldGetCreditCardLevel': shouldGetCreditCardLevel,
+    'responseCode': responseCode,
+    'IssuerResponseCode': issuerResponseCode,
+    'balance': balance,
   }..removeWhere((_, value) => value == null);
 }

@@ -1,4 +1,6 @@
 import 'package:mx_merchant/src/services/api_service.dart';
+import 'package:mx_merchant/src/services/card_service.dart';
+import 'package:mx_merchant/src/services/card_service_impl.dart';
 import 'package:mx_merchant/src/services/customer_service.dart';
 import 'package:mx_merchant/src/services/customer_service_impl.dart';
 import 'package:mx_merchant/src/services/payment_service.dart';
@@ -12,11 +14,13 @@ class MxMerchant {
   late MxPaymentService payment;
   late MxTerminalService terminal;
   late MxCustomerService customer;
+  late MxCardService card;
 
   MxMerchant({required String consumerKey, required String consumerSecret, required String merchantId, MxMerchantEnvironmentEnum env = .sandbox}) {
     _apiService = ApiService(consumerKey: consumerKey, consumerSecret: consumerSecret, env: env, merchantId: merchantId);
     payment = MxPaymentServiceImpl(_apiService);
     terminal = MxTerminalServiceImpl(_apiService);
     customer = MxCustomerServiceImpl(_apiService);
+    card = MxCardServiceImpl(_apiService);
   }
 }

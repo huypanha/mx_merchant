@@ -30,7 +30,8 @@ enum MxPaymentTransactionTypeEnum {
   paymentTransaction('PaymentTransaction'),
   withdrawal('Withdrawal'),
   refund('Refund'),
-  balance('Balance');
+  balance('Balance'),
+  accountVerification('AccountVerification');
 
   final String name;
   const MxPaymentTransactionTypeEnum(this.name);
@@ -217,4 +218,21 @@ enum MxDurationOptionEnum {
 
   final String name;
   const MxDurationOptionEnum(this.name);
+}
+
+enum MxAuthorizationIndicator {
+  undefined('Undefined'),
+  finalIndicator('Final');
+
+  final String name;
+  const MxAuthorizationIndicator(this.name);
+}
+
+enum MxPosDataTransactionStatus {
+  normal('Normal'),
+  inquiry('Inquiry'),
+  preauthorization('Preauthorization');
+
+  final String name;
+  const MxPosDataTransactionStatus(this.name);
 }

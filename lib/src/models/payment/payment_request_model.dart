@@ -6,7 +6,7 @@ import '../bank/bank_account_model.dart';
 import '../card/card_model.dart';
 import '../customer/customer_model.dart';
 
-/// This API can make payments, delete payments, and get information on created payments.
+/// This API can make payments, delete payments, stand alone refund, and get information on created payments.
 /// This API can be used by anyone who is interested in online payments.
 /// This can be used by new businesses going into the online market or local businesses that want to move their business online.
 class MxPaymentRequestModel {
@@ -115,6 +115,9 @@ class MxPaymentRequestModel {
   /// You must set up the tag first in MX Merchant.
   final List<String>? tags;
 
+  final bool cardPresent;
+  final MxAuthorizationIndicator? authorizationIndicator;
+
   const MxPaymentRequestModel({
     required this.amount,
     required this.tenderType,
@@ -149,6 +152,8 @@ class MxPaymentRequestModel {
     this.vatAmount,
     this.vatRate,
     this.tags,
+    this.cardPresent = true,
+    this.authorizationIndicator,
   }) : assert(amount > 0, 'Amount must be greater than 0'),
        assert(tenderType != MxPaymentTenderTypeEnum.card || cardAccount != null, 'cardAccount is required when tenderType is card'),
        assert(
@@ -195,6 +200,8 @@ class MxPaymentRequestModel {
     'vatAmount': vatAmount,
     'vatRate': vatRate,
     'tags': tags,
+    'cardPresent': cardPresent,
+    'authorizationIndicator': authorizationIndicator?.name,
   }..removeWhere((_, value) => value == null);
 
   Map<String, dynamic> toQueryJson() => {'echo': true, 'includeCustomerMatches': true};
@@ -234,6 +241,10 @@ class MxPaymentRequestModel {
       vatAmount: json['vatAmount'] != null ? double.tryParse(json['vatAmount'].toString()) : null,
       vatRate: json['vatRate'] != null ? double.tryParse(json['vatRate'].toString()) : null,
       tags: json['tags'] != null ? List<String>.from(json['tags']) : null,
+      cardPresent: bool.tryParse(json['cardPresent'].toString()) ?? true,
+      authorizationIndicator: json['authorizationIndicator'] != null
+          ? MxAuthorizationIndicator.values.firstWhere((e) => e.name == json['authorizationIndicator'])
+          : null,
     );
   }
 }

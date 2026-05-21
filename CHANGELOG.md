@@ -1,3 +1,17 @@
+## 0.0.1-beta.8
+
+### ✨ New Features
+* **Card Service**: Added `MxCardService` and `MxCardServiceImpl` to generate card/account tokens (`checkout/v3/customercardaccount`) using the new request model `MxGenerateCardTokenRequestModel`.
+* **Partial Refund**: Added `partialRefund` method to `MxPaymentService` to support refunding a specific amount via `MxPartialRefundRequestModel`.
+* **Payment & Card Models**:
+  - `MxPaymentRequestModel`: Added `cardPresent` and `authorizationIndicator` (enum `MxAuthorizationIndicator`) fields.
+  - `MxPaymentResponseModel`: Added `originalId`, `isDuplicate`, `device`, `networkName`, `cardPresent`, `originalAmount`, `cashbackAmount`, `shouldGetCreditCardLevel`, `responseCode`, `issuerResponseCode`, and `balance` fields.
+  - `MxCardModel`: Added `name` field.
+  - `MxCardResponseModel`: Added `id`, `name`, `isDebit`, `isCorp`, `isDefault`, `created`, `alias`, `avsStreet`, and `avsZip` fields.
+  - `MxPosDataModel`: Added `transactionStatus` (enum `MxPosDataTransactionStatus`) field.
+  - `MxRiskModel`: Added `avsAccountNameMatchPerformed` and `emsResponseCode` fields.
+* **Enums**: Added `MxAuthorizationIndicator` and `MxPosDataTransactionStatus` enums, and `MxPaymentTransactionTypeEnum.accountVerification`.
+
 ## 0.0.1-beta.7
 
 ### 💥 Breaking Changes

@@ -1,3 +1,19 @@
+## 0.0.1-beta.10
+
+### 💥 Breaking Changes
+* **Terminal Transaction Service**: Removed `update()` method from `MxTerminalTransactionService` and `MxTerminalTransactionServiceImpl`.
+* **Terminal Transaction Service**: Removed `deleteQueued()` method from `MxTerminalTransactionService` and `MxTerminalTransactionServiceImpl`.
+* **Terminal Transaction Service**: `get()` now returns `Future<MxPaymentResponseModel?>` (nullable) instead of `Future<MxPaymentResponseModel>`.
+
+### 🐛 Bug Fixes
+* **Terminal Transaction Service**: `get()` now returns `null` instead of throwing an exception when the API responds with `404 Not Found`.
+* **Error Handling**: `errorParser` in `throw_error.dart` now correctly handles `String` response bodies and non-Map responses, preventing type cast errors.
+
+### 🔧 Improvements
+* **Dependencies**: Upgraded `dio` to `^5.10.0`.
+* **SDK**: Updated example app Dart SDK constraint to `^3.12.2`.
+* **Package**: Simplified package description in `pubspec.yaml`.
+
 ## 0.0.1-beta.9
 
 ### ✨ New Features

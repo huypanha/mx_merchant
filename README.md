@@ -337,8 +337,6 @@ print('Terminal deleted: $deleted');
 
 ### Terminal Transactions
 
-> Not fully tested yet because there is no testing equipment.
-
 ```dart
 // Create a new terminal transaction
 final transactionResult = await merchant.terminal.transaction.create(
@@ -351,24 +349,8 @@ final transactionResult = await merchant.terminal.transaction.create(
   ),
 );
 
-print('Transaction Status: ${transactionResult.status}');
-print('Transaction Message: ${transactionResult.message}');
-
 // Get transaction details by replay ID
 final transactionDetails = await merchant.terminal.transaction.get('000000000000001');
-
-// Update an existing terminal transaction
-await merchant.terminal.transaction.update(
-  MxTerminalUpdateTransactionRequestModel(
-    reference: 'test_ref',
-    terminalId: '6EAB751C-2235-4FC6-AD18-XXXXXXXXXXXX',
-    transactionId: 'test_txn_id',
-  ),
-);
-
-// Delete a queued terminal transaction
-final deleted = await merchant.terminal.transaction.deleteQueued('6EAB751C-2235-4FC6-AD18-XXXXXXXXXXXX');
-print('Transaction deleted: $deleted');
 ```
 
 ## API Reference
@@ -415,8 +397,6 @@ print('Transaction deleted: $deleted');
 
 - `createTransaction()` - Create a new terminal transaction with customizable parameters
 - `updateTransaction()` - Update an existing terminal transaction by reference and terminal ID
-- `getTransaction()` - Retrieve transaction details using replay ID
-- `deleteQueued()` - Delete a queued terminal transaction by terminal ID
 
 ### Supported Payment Types
 

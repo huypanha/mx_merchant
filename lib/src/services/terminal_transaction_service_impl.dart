@@ -34,40 +34,42 @@ class MxTerminalTransactionServiceImpl implements MxTerminalTransactionService {
     }
   }
 
-  @override
-  Future<dynamic> update(MxTerminalUpdateTransactionRequestModel request) async {
-    final response = await _apiService.post(
-      '$_routeV1/callback/merchantid/${_apiService.merchantId}/reference/${request.reference}/terminalid/${request.terminalId}/transactionId/${request.transactionId}',
-      authToken: .jwt,
-      baseUrlVersion: .v2,
-    );
-    log('MxTerminalTransactionServiceImpl.update = ${response.data}');
-    if (response.statusCode == 200) {
-      return response.data;
-    } else {
-      throw errorParser(response);
-    }
-  }
+  // @override
+  // Future<dynamic> update(MxTerminalUpdateTransactionRequestModel request) async {
+  //   final response = await _apiService.post(
+  //     '$_routeV1/callback/merchantid/${_apiService.merchantId}/reference/${request.reference}/terminalid/${request.terminalId}/transactionId/${request.transactionId}',
+  //     authToken: .jwt,
+  //     baseUrlVersion: .v2,
+  //   );
+  //   log('MxTerminalTransactionServiceImpl.update = ${response.data}');
+  //   if (response.statusCode == 200) {
+  //     return response.data;
+  //   } else {
+  //     throw errorParser(response);
+  //   }
+  // }
 
   @override
-  Future<MxPaymentResponseModel> get(String replayId) async {
+  Future<MxPaymentResponseModel?> get(String replayId) async {
     final response = await _apiService.get('checkout/v3/payment', query: {'merchantId': _apiService.merchantId, 'replayId': replayId});
     log('MxTerminalTransactionServiceImpl.get = ${response.data}');
     if (response.statusCode == 200) {
       return MxPaymentResponseModel.fromJson(response.data);
+    } else if (response.statusCode == 404) {
+      return null;
     } else {
       throw errorParser(response);
     }
   }
 
-  @override
-  Future<bool> deleteQueued(String terminalId) async {
-    final response = await _apiService.get('$_routeV1/merchantid/${_apiService.merchantId}/terminalid/$terminalId');
-    log('MxTerminalTransactionServiceImpl.delete = ${response.data}');
-    if (response.statusCode == 204) {
-      return true;
-    } else {
-      throw errorParser(response);
-    }
-  }
+  // @override
+  // Future<bool> deleteQueued(String terminalId) async {
+  //   final response = await _apiService.get('$_routeV1/merchantid/${_apiService.merchantId}/terminalid/$terminalId');
+  //   log('MxTerminalTransactionServiceImpl.delete = ${response.data}');
+  //   if (response.statusCode == 204) {
+  //     return true;
+  //   } else {
+  //     throw errorParser(response);
+  //   }
+  // }
 }

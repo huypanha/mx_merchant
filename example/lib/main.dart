@@ -17,7 +17,7 @@ class MXMerchantExampleApp extends StatelessWidget {
     return MaterialApp(
       title: 'MX Merchant Example',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6366F1), brightness: Brightness.light),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6366F1), brightness: .light),
         useMaterial3: true,
         cardTheme: Theme.of(context).cardTheme.copyWith(elevation: 2, shape: RoundedRectangleBorder(borderRadius: .circular(12))),
         elevatedButtonTheme: ElevatedButtonThemeData(
@@ -168,17 +168,18 @@ class _MXMerchantHomePageState extends State<MXMerchantHomePage> with TickerProv
       final merchant = _createMerchant();
       final results = <String, dynamic>{};
 
-      // Create Terminal
+      // Create a Dejavoo Terminal
       final createResult = await merchant.terminal.create(
         MxTerminalRequestModel(
-          providerKey: 'anywherecommerce',
+          providerKey: 'dejavoo',
           enabled: true,
-          name: 'Test Terminal 1',
-          description: 'Test terminal for demonstration',
-          defaultModel: 'Sherpa',
-          tip: MxTerminalTipModel(options: [MxTerminalTipOptionModel(rate: MxTerminalTipRateModel())]),
+          name: 'Dejavoo real Terminal 1',
+          description: 'Dejavoo Terminal 1',
+          defaultModel: 'WIZAPOS Q3(QD3)',
           entryModes: MxTerminalEntryModeModel(),
           paymentMethods: MxTerminalPaymentMethodModel(),
+          tip: MxTerminalTipModel(allow: true),
+          key: MxTerminalKeyModel(activationCode: '', authKey: ''),
         ),
       );
       results['createTerminal'] = createResult.toJson();
@@ -290,40 +291,18 @@ class _MXMerchantHomePageState extends State<MXMerchantHomePage> with TickerProv
       // Create Terminal Transaction
       final createResult = await merchant.terminal.transaction.create(
         MxTerminalCreateTransactionRequestModel(
-          terminalId: '6EAB751C-2235-4FC6-AD18-625A088399D8',
+          terminalId: '0973B029-483A-401B-A401-XXXXXXXXXXXX',
           amount: 10.00,
           type: .sale,
           vaultCard: false,
-          replayId: '000000000000001',
+          replayId: '000000000000003',
         ),
       );
       results['createTransaction'] = createResult.toJson();
 
       // Get Transaction
-      final getResult = await merchant.terminal.transaction.get('000000000000001');
-      results['getTransaction'] = getResult.toJson();
-
-      // Update Transaction
-      try {
-        await merchant.terminal.transaction.update(
-          MxTerminalUpdateTransactionRequestModel(
-            reference: 'test_ref',
-            terminalId: '6EAB751C-2235-4FC6-AD18-625A088399D8',
-            transactionId: 'test_txn_id',
-          ),
-        );
-        results['updateTransaction'] = 'Success';
-      } catch (e) {
-        results['updateTransaction'] = 'Expected error: $e';
-      }
-
-      // Delete Queued Transaction
-      try {
-        final deleteResult = await merchant.terminal.transaction.deleteQueued('6EAB751C-2235-4FC6-AD18-625A088399D8');
-        results['deleteTransaction'] = deleteResult;
-      } catch (e) {
-        results['deleteTransaction'] = 'Expected error: $e';
-      }
+      final getResult = await merchant.terminal.transaction.get('000000000000003');
+      results['getTransaction'] = getResult?.toJson();
 
       log(jsonEncode(results));
       _setResult(jsonEncode(results));

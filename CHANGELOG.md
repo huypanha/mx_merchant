@@ -1,3 +1,12 @@
+## 0.0.1
+
+### 🚀 Stable Release
+* First stable release of the MX Merchant Flutter/Dart SDK.
+
+### 🔧 Improvements
+* **Dependencies**: Optimized dependency versions (`collection`, `dio`, `flutter_lints`) and relaxed SDK constraints to improve library interoperability and minimize version conflicts for consuming projects.
+* **SDK Compatibility**: Broadened Dart SDK support to `>=3.0.0 <4.0.0`.
+
 ## 0.0.1-beta.10
 
 ### 💥 Breaking Changes

@@ -44,6 +44,7 @@ class MxPaymentResponseModel {
   final String? invoice;
   final String? clientReference;
   final String? replayId;
+  final String? tip;
 
   const MxPaymentResponseModel({
     this.created,
@@ -88,6 +89,7 @@ class MxPaymentResponseModel {
     this.responseCode = 0,
     this.issuerResponseCode = "00",
     this.balance = "0",
+    this.tip,
   });
 
   factory MxPaymentResponseModel.fromJson(Map<String, dynamic> json) {
@@ -100,19 +102,38 @@ class MxPaymentResponseModel {
       merchantId: int.tryParse(json['merchantId'].toString()) ?? 0,
       batch: json['batch'],
       batchId: int.tryParse(json['batchId'].toString()) ?? 0,
-      tenderType: json['tenderType'] != null ? MxPaymentTenderTypeEnum.values.firstWhereOrNull((e) => e.name == json['tenderType']) : null,
+      tenderType: json['tenderType'] != null
+          ? MxPaymentTenderTypeEnum.values.firstWhereOrNull(
+              (e) => e.name == json['tenderType'],
+            )
+          : null,
       currency: json['currency'],
       amount: json['amount'].toString(),
-      cardAccount: json['cardAccount'] == null ? null : MxCardResponseModel.fromJson(json['cardAccount']),
+      cardAccount: json['cardAccount'] == null
+          ? null
+          : MxCardResponseModel.fromJson(json['cardAccount']),
       networkName: json['networkName'],
-      posData: json['posData'] != null ? MxPosDataModel.fromJson(json['posData']) : null,
+      posData: json['posData'] != null
+          ? MxPosDataModel.fromJson(json['posData'])
+          : null,
       authOnly: bool.tryParse(json['authOnly'].toString()) ?? true,
       authCode: json['authCode'],
-      status: json['status'] == null ? null : MxPaymentResponseStatusEnum.values.firstWhereOrNull((e) => e.name == json['status']),
+      status: json['status'] == null
+          ? null
+          : MxPaymentResponseStatusEnum.values.firstWhereOrNull(
+              (e) => e.name == json['status'],
+            ),
       meta: json['meta'],
-      risk: json['risk'] == null ? null : MxRiskModel.fromJson(json['risk'] as Map<String, dynamic>),
-      requireSignature: bool.tryParse(json['requireSignature'].toString()) ?? true,
-      customer: json['customer'] == null ? null : MxCustomerResponseModel.fromJson(json['customer'] as Map<String, dynamic>),
+      risk: json['risk'] == null
+          ? null
+          : MxRiskModel.fromJson(json['risk'] as Map<String, dynamic>),
+      requireSignature:
+          bool.tryParse(json['requireSignature'].toString()) ?? true,
+      customer: json['customer'] == null
+          ? null
+          : MxCustomerResponseModel.fromJson(
+              json['customer'] as Map<String, dynamic>,
+            ),
       settledAmount: json['settledAmount'].toString(),
       settledCurrency: json['settledCurrency'],
       cardPresent: bool.tryParse(json['cardPresent'].toString()) ?? true,
@@ -125,15 +146,25 @@ class MxPaymentResponseModel {
       invoice: json['invoice'],
       clientReference: json['clientReference'],
       replayId: (json['replayId'] ?? '').toString(),
-      type: json['type'] != null ? MxPaymentTransactionTypeEnum.values.firstWhereOrNull((e) => e.name == json['type']) : null,
+      type: json['type'] != null
+          ? MxPaymentTransactionTypeEnum.values.firstWhereOrNull(
+              (e) => e.name == json['type'],
+            )
+          : null,
       reviewIndicator: int.tryParse(json['merchantId'].toString()) ?? 0,
-      source: json['source'] != null ? MxPaymentSourceEnum.values.firstWhereOrNull((e) => e.name == json['source']) : null,
+      source: json['source'] != null
+          ? MxPaymentSourceEnum.values.firstWhereOrNull(
+              (e) => e.name == json['source'],
+            )
+          : null,
       isDuplicate: bool.tryParse(json['isDuplicate'].toString()) ?? false,
       device: json['device'],
-      shouldGetCreditCardLevel: bool.tryParse(json['shouldGetCreditCardLevel'].toString()) ?? false,
+      shouldGetCreditCardLevel:
+          bool.tryParse(json['shouldGetCreditCardLevel'].toString()) ?? false,
       responseCode: int.tryParse(json['responseCode'].toString()) ?? 0,
       issuerResponseCode: json['IssuerResponseCode'] ?? "00",
       balance: json['balance'] ?? '0',
+      tip: json['tip']?.toString(),
     );
   }
 
@@ -180,5 +211,6 @@ class MxPaymentResponseModel {
     'responseCode': responseCode,
     'IssuerResponseCode': issuerResponseCode,
     'balance': balance,
+    'tip': tip,
   }..removeWhere((_, value) => value == null);
 }

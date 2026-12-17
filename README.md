@@ -81,6 +81,7 @@ final paymentResult = await merchant.payment.makePayment(
 
 print('Payment ID: ${paymentResult.id}');
 print('Status: ${paymentResult.status}');
+print('Tip: ${paymentResult.tip}');
 ```
 
 ### Retrieving Payments

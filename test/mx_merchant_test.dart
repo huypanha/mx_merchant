@@ -79,6 +79,19 @@ void main() {
       expect(json['type'], equals('Checking'));
       expect(json['name'], equals('Huy Panha'));
     });
+
+    test('deserializes and serializes MxPaymentResponseModel with tip', () {
+      final response = MxPaymentResponseModel.fromJson({
+        'id': 123,
+        'amount': '10.99',
+        'tip': '2.50',
+      });
+
+      expect(response.id, equals(123));
+      expect(response.amount, equals('10.99'));
+      expect(response.tip, equals('2.50'));
+      expect(response.toJson()['tip'], equals('2.50'));
+    });
   });
 
   group('Terminal Service Models', () {

@@ -1,6 +1,6 @@
 name: mx_merchant
 description: A Flutter/Dart client package for integrating with the MX Merchant REST APIs, including checkout, payments, customers, and vaulted accounts.
-version: 0.1.0
+version: 0.1.1
 
 homepage: https://developer.mxmerchant.com
 repository: https://github.com/huypanha/mx_merchant

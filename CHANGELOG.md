@@ -1,3 +1,8 @@
+## 0.1.1
+
+### ✨ New Features
+* **Payment Response Model**: Added `tip` (`String?`) field to `MxPaymentResponseModel` with `fromJson` and `toJson` support.
+
 ## 0.1.0
 
 ### ✨ New Features

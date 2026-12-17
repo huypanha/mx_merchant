@@ -1,4 +1,4 @@
-## 0.0.1-beta.11
+## 0.1.0
 
 ### ✨ New Features
 * **Batch Service**: Added `MxBatchService` and `MxBatchServiceImpl`, exposed via `MxMerchant.batch`:
@@ -8,6 +8,15 @@
   - `closeBatch()` — manually close an open batch (`PUT checkout/v3/batch/{batchId}`).
 * **Batch Models**: Added `MxGetBatchesRequestModel`, `MxGetBatchesResponseModel`, `MxBatchModel`, `MxBatchTotalsModel`, `MxBatchTransactionResponseModel`, and `MxBatchTransactionRecordModel`.
 * **Enums**: Added `MxBatchStatusEnum`, `MxBatchTenderEnum`, and `MxBatchDateTypeEnum`.
+
+## 0.0.1
+
+### 🚀 Stable Release
+* First stable release of the MX Merchant Flutter/Dart SDK.
+
+### 🔧 Improvements
+* **Dependencies**: Optimized dependency versions (`collection`, `dio`, `flutter_lints`) and relaxed SDK constraints to improve library interoperability and minimize version conflicts for consuming projects.
+* **SDK Compatibility**: Broadened Dart SDK support to `>=3.0.0 <4.0.0`.
 
 ## 0.0.1-beta.10
 

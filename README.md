@@ -7,6 +7,7 @@ A comprehensive Flutter/Dart client package for integrating with the MX Merchant
 ## Features
 
 - 💳 **Payment Processing**: Process credit card, ACH, and check payments
+- 📦 **Batch Management**: List batches, inspect batch details and transactions, and close open batches
 - 🔒 **Card Tokenization**: Generate and vault card tokens for secure customer accounts
 - 🖥️ **Terminal Management**: Create, list, and manage payment terminal devices
 - 🔄 **Terminal Transactions**: Create, update, retrieve, and delete terminal transactions
@@ -353,6 +354,38 @@ final transactionResult = await merchant.terminal.transaction.create(
 final transactionDetails = await merchant.terminal.transaction.get('000000000000001');
 ```
 
+### Batch Management
+
+```dart
+// Get batches with optional filters
+final batches = await merchant.batch.getBatches(
+  MxGetBatchesRequestModel(
+    status: .open,
+    tender: .card,
+    limit: 20,
+    offset: 0,
+  ),
+);
+
+print('Total batches: ${batches.recordCount}');
+
+if (batches.records != null && batches.records!.isNotEmpty) {
+  final batchId = batches.records!.first.id;
+
+  // Get a specific batch
+  final batch = await merchant.batch.getABatch(batchId);
+  print('Batch ${batch.reference} status: ${batch.status?.name}');
+
+  // Get transactions in a batch
+  final batchTransactions = await merchant.batch.getBatchTransactions(batchId);
+  print('Transactions in batch: ${batchTransactions.recordCount}');
+
+  // Close an open batch
+  final closed = await merchant.batch.closeBatch(batchId);
+  print('Batch closed: $closed');
+}
+```
+
 ## API Reference
 
 ### Payment Service Methods
@@ -397,6 +430,13 @@ final transactionDetails = await merchant.terminal.transaction.get('000000000000
 
 - `createTransaction()` - Create a new terminal transaction with customizable parameters
 - `updateTransaction()` - Update an existing terminal transaction by reference and terminal ID
+
+### Batch Service Methods
+
+- `getBatches()` - Retrieve a paginated list of batches with optional filtering
+- `getABatch()` - Retrieve a specific batch by ID
+- `getBatchTransactions()` - Retrieve all transactions within a specific batch
+- `closeBatch()` - Manually close an open batch
 
 ### Supported Payment Types
 

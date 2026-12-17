@@ -1,6 +1,12 @@
 library;
 
 export 'src/models/bank/bank_account_model.dart';
+export 'src/models/batch/batch_model.dart';
+export 'src/models/batch/batch_totals_model.dart';
+export 'src/models/batch/batch_transaction_response_model.dart';
+export 'src/models/batch/batch_transaction_response_record_model.dart';
+export 'src/models/batch/get_batches_request_model.dart';
+export 'src/models/batch/get_batches_response_model.dart';
 export 'src/models/card/card_model.dart';
 export 'src/models/card/card_response_model.dart';
 export 'src/models/card/generate_card_token_request_model.dart';

@@ -236,3 +236,35 @@ enum MxPosDataTransactionStatus {
   final String name;
   const MxPosDataTransactionStatus(this.name);
 }
+
+enum MxBatchStatusEnum {
+  open('Open'),
+  closed('Closed');
+
+  final String name;
+  const MxBatchStatusEnum(this.name);
+}
+
+enum MxBatchTenderEnum {
+  card('Card'),
+  cash('Cash'),
+  check('Check'),
+  ach('ACH');
+
+  final String name;
+  const MxBatchTenderEnum(this.name);
+}
+
+enum MxBatchDateTypeEnum {
+  any('Any'),
+  today('Today'),
+  yesterday('Yesterday'),
+  thisWeek('This Week'),
+  thisMonth('This Month'),
+  last7Days('Last 7 Days'),
+  last30Days('Last 30 Days'),
+  custom('Custom');
+
+  final String name;
+  const MxBatchDateTypeEnum(this.name);
+}

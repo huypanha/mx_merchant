@@ -333,4 +333,169 @@ void main() {
       expect(updateRequest.toJson().containsKey('reference'), isTrue);
     });
   });
+
+  group('Batch Service Models', () {
+    test('creates MxGetBatchesRequestModel with defaults and serializes to JSON', () {
+      final request = MxGetBatchesRequestModel();
+
+      expect(request.limit, equals(50));
+      expect(request.offset, equals(0));
+      expect(request.status, isNull);
+      expect(request.tender, isNull);
+      expect(request.dateType, isNull);
+
+      final json = request.toJson();
+      expect(json['limit'], equals(50));
+      expect(json['offset'], equals(0));
+      expect(json.containsKey('status'), isFalse);
+      expect(json.containsKey('tender'), isFalse);
+      expect(json.containsKey('dateType'), isFalse);
+    });
+
+    test('serializes MxGetBatchesRequestModel with all filters', () {
+      final request = MxGetBatchesRequestModel(
+        dateType: .custom,
+        startDate: '2026-01-01T00:00:00Z',
+        endDate: '2026-01-31T23:59:59Z',
+        status: .closed,
+        tender: .card,
+        minAmount: 10,
+        maxAmount: 500,
+        limit: 25,
+        offset: 5,
+      );
+
+      final json = request.toJson();
+      expect(json['dateType'], equals('Custom'));
+      expect(json['startDate'], equals('2026-01-01T00:00:00Z'));
+      expect(json['endDate'], equals('2026-01-31T23:59:59Z'));
+      expect(json['status'], equals('Closed'));
+      expect(json['tender'], equals('Card'));
+      expect(json['minAmount'], equals(10));
+      expect(json['maxAmount'], equals(500));
+      expect(json['limit'], equals(25));
+      expect(json['offset'], equals(5));
+    });
+
+    test('validates MxGetBatchesRequestModel assertions', () {
+      expect(() => MxGetBatchesRequestModel(dateType: .custom), throwsA(isA<AssertionError>()));
+      expect(() => MxGetBatchesRequestModel(limit: 0), throwsA(isA<AssertionError>()));
+      expect(() => MxGetBatchesRequestModel(offset: -1), throwsA(isA<AssertionError>()));
+    });
+
+    test('deserializes and serializes MxGetBatchesResponseModel', () {
+      final sampleJson = {
+        'records': [
+          {
+            'id': 10000000550618,
+            'reference': '0001',
+            'status': 'Closed',
+            'opened': '2018-08-13T16:32:47.29Z',
+            'closed': '2018-08-13T17:10:00.85Z',
+            'saleCount': 2,
+            'saleAmount': '89.52',
+            'netTip': '0',
+            'returnCount': 0,
+            'returnAmount': '0',
+            'netCount': 2,
+            'netAmount': '89.52',
+            'netTotal': '89.52',
+            'displayColor': 'Green',
+            'processorName': 'Omaha Settlement',
+            'device': 'Z11X',
+            'tenderType': 'Card',
+            'closerName': 'System',
+          },
+        ],
+        'recordCount': 1,
+        'totals': {'recordCount': 1, 'netTotal': '89.52'},
+      };
+
+      final response = MxGetBatchesResponseModel.fromJson(sampleJson);
+      expect(response.recordCount, equals(1));
+      expect(response.records, hasLength(1));
+      expect(response.records!.first.id, equals(10000000550618));
+      expect(response.records!.first.status, equals(MxBatchStatusEnum.closed));
+      expect(response.records!.first.tenderType, equals(MxBatchTenderEnum.card));
+      expect(response.records!.first.saleCount, equals(2));
+      expect(response.records!.first.netTotal, equals('89.52'));
+      expect(response.totals?.recordCount, equals(1));
+      expect(response.totals?.netTotal, equals('89.52'));
+
+      final encoded = response.toJson();
+      expect(encoded['recordCount'], equals(1));
+      expect((encoded['records'] as List).first['status'], equals('Closed'));
+    });
+
+    test('deserializes MxBatchTransactionResponseModel', () {
+      final sampleJson = {
+        'records': [
+          {
+            'created': '2018-08-13T16:32:49.1Z',
+            'paymentToken': 'PuxC40yq10wgVglWcyhqlCM',
+            'id': 8983246,
+            'creatorName': 'APi Key',
+            'merchantId': 282059433,
+            'batch': '0001',
+            'batchId': 10000000550618,
+            'tenderType': 'Card',
+            'currency': 'USD',
+            'amount': '85.26',
+            'cardAccount': {
+              'cardType': 'Visa',
+              'entryMode': 'Keyed',
+              'last4': '4242',
+              'cardId': 'ESkW1RwQPH4wdBllGQMsf',
+              'token': 'PuxC40yq10YztVgVWlWcyhqlCM',
+              'expiryMonth': '12',
+              'expiryYear': '25',
+              'hasContract': false,
+              'cardPresent': false,
+            },
+            'authOnly': false,
+            'authCode': 'PPS6L1',
+            'status': 'Settled',
+            'risk': {'avsResponseCode': 'Z', 'avsZipMatch': true},
+            'requireSignature': false,
+            'settledAmount': '0',
+            'settledCurrency': 'USD',
+            'settledDate': '2018-08-13T17:10:00.85',
+            'cardPresent': false,
+            'authMessage': 'AUTH/TKT PPS6L1',
+            'availableAuthAmount': '0',
+            'reference': 'PV6HS00MFIGG',
+            'tax': '5.58',
+            'invoice': 'S00MFIGG',
+            'customerCode': 'eFiling 31524',
+            'customerName': 'MAGGIE NEWTON',
+            'clientReference': 'PV6HS00MFIGG',
+            'type': 'SaleCompletion',
+            'taxExempt': false,
+            'reviewIndicator': 0,
+            'source': 'API',
+          },
+        ],
+        'recordCount': 1,
+      };
+
+      final response = MxBatchTransactionResponseModel.fromJson(sampleJson);
+      expect(response.recordCount, equals(1));
+      expect(response.records, hasLength(1));
+      final record = response.records!.first;
+      expect(record.id, equals(8983246));
+      expect(record.batchId, equals(10000000550618));
+      expect(record.tenderType, equals(MxPaymentTenderTypeEnum.card));
+      expect(record.status, equals(MxPaymentResponseStatusEnum.settled));
+      expect(record.type, equals(MxPaymentTransactionTypeEnum.saleCompletion));
+      expect(record.source, equals(MxPaymentSourceEnum.api));
+      expect(record.cardAccount?.last4, equals('4242'));
+      expect(record.risk?.avsResponseCode, equals('Z'));
+      expect(record.taxExempt, isFalse);
+    });
+
+    test('exposes batch service on MxMerchant client', () {
+      final mx = MxMerchant(consumerKey: 'key', consumerSecret: 'secret', merchantId: '12345');
+      expect(mx.batch, isNotNull);
+    });
+  });
 }

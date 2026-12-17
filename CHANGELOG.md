@@ -1,3 +1,14 @@
+## 0.0.1-beta.11
+
+### ✨ New Features
+* **Batch Service**: Added `MxBatchService` and `MxBatchServiceImpl`, exposed via `MxMerchant.batch`:
+  - `getBatches()` — retrieve a paginated list of batches (`GET checkout/v3/batch`) with `MxGetBatchesRequestModel` and `MxGetBatchesResponseModel`.
+  - `getABatch()` — retrieve a single batch by ID (`GET checkout/v3/batch/{batchId}`) returning `MxBatchModel`.
+  - `getBatchTransactions()` — retrieve transactions within a batch (`GET checkout/v3/batchpayment?id={batchId}`) returning `MxBatchTransactionResponseModel`.
+  - `closeBatch()` — manually close an open batch (`PUT checkout/v3/batch/{batchId}`).
+* **Batch Models**: Added `MxGetBatchesRequestModel`, `MxGetBatchesResponseModel`, `MxBatchModel`, `MxBatchTotalsModel`, `MxBatchTransactionResponseModel`, and `MxBatchTransactionRecordModel`.
+* **Enums**: Added `MxBatchStatusEnum`, `MxBatchTenderEnum`, and `MxBatchDateTypeEnum`.
+
 ## 0.0.1-beta.10
 
 ### 💥 Breaking Changes
